@@ -465,6 +465,98 @@ img { max-width: 100%; display: block; }
 .gallery figure:hover img { transform: scale(1.03); }
 .gallery figcaption { padding: 12px 14px 14px; font-size: 13px; color: var(--muted); }
 
+/* ---------- downloads ---------- */
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.dl {
+  --dl-color: var(--accent);
+  --dl-tint: rgba(110, 231, 213, .10);
+  --dl-ring: rgba(110, 231, 213, .16);
+  --dl-shadow: rgba(110, 231, 213, .14);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px 18px 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+  overflow: hidden;
+  transition: transform .3s var(--ease), border-color .3s, background .3s, box-shadow .3s var(--ease);
+}
+.dl::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  background: var(--dl-color);
+  transition: top .32s var(--ease), bottom .32s var(--ease);
+}
+.dl:hover {
+  transform: translateY(-4px);
+  border-color: var(--dl-ring);
+  background: var(--surface-2);
+  box-shadow: 0 18px 42px -26px var(--dl-shadow);
+}
+.dl:hover::before { top: 0; bottom: 0; }
+.dl-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--dl-tint);
+  border: 1px solid var(--dl-ring);
+  color: var(--dl-color);
+}
+.dl-ico svg { width: 22px; height: 22px; display: block; }
+.dl-text { display: flex; flex-direction: column; min-width: 0; }
+.dl-text strong { font-size: 15px; font-weight: 620; }
+.dl-text small { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.dl-arrow {
+  margin-left: auto;
+  color: var(--dl-color);
+  font-size: 16px;
+  transition: transform .3s var(--ease), color .3s;
+}
+.dl:hover .dl-arrow { transform: translate(2px, -2px); }
+
+/* Google Play — four-color mark */
+.dl-google {
+  --dl-color: #34A853;
+  --dl-tint: rgba(66, 133, 244, .12);
+  --dl-ring: rgba(66, 133, 244, .34);
+  --dl-shadow: rgba(66, 133, 244, .45);
+}
+.dl-google::before {
+  background: linear-gradient(180deg, #4285F4 0 25%, #34A853 25% 50%, #FBBC04 50% 75%, #EA4335 75% 100%);
+}
+
+/* Microsoft Store — Fluent blue */
+.dl-microsoft {
+  --dl-color: #4CC2FF;
+  --dl-tint: #0078D4;
+  --dl-ring: rgba(0, 120, 212, .6);
+  --dl-shadow: rgba(0, 120, 212, .55);
+}
+.dl-microsoft .dl-ico { color: #fff; border-color: rgba(255, 255, 255, .16); }
+
+/* GitHub Releases — GitHub dark surface + blue accent */
+.dl-github {
+  --dl-color: #E6EDF3;
+  --dl-tint: #21262D;
+  --dl-ring: #30363D;
+  --dl-shadow: rgba(88, 166, 255, .4);
+}
+.dl-github:hover { border-color: #58A6FF; }
+.dl-github:hover .dl-arrow { color: #58A6FF; }
+
 /* ---------- legal ---------- */
 .legal { max-width: 820px; margin: 0 auto; padding: 56px 24px 96px; }
 .legal h1 { font-size: clamp(28px, 4vw, 38px); font-weight: 720; letter-spacing: -.03em; }

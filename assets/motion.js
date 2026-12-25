@@ -6,7 +6,7 @@
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion || !('IntersectionObserver' in window)) return;
 
-  var targets = document.querySelectorAll('.section, .card, .feature, .gallery figure');
+  var targets = document.querySelectorAll('.section, .card, .feature, .gallery figure, .dl');
   if (!targets.length) return;
 
   var root = document.documentElement;
